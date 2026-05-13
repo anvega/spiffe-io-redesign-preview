@@ -1,0 +1,38 @@
+:root {
+  --sl-color-accent-low: #d8f8fb;
+  --sl-color-accent: #008d9c;
+  --sl-color-accent-high: #0b3f49;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #f5fafb;
+  --sl-color-gray-2: #e4eff1;
+  --sl-color-gray-3: #bdcfd4;
+  --sl-color-gray-4: #6e8188;
+  --sl-color-gray-5: #41545a;
+  --sl-color-gray-6: #24363c;
+  --sl-color-black: #142226;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #06444d;
+  --sl-color-accent: #04bdd9;
+  --sl-color-accent-high: #d8f8fb;
+  --sl-color-black: #0f2025;
+}
+
+.site-title::before {
+  content: 'spiffe://';
+  border: 1px solid var(--sl-color-gray-3);
+  border-radius: 999px;
+  color: var(--sl-color-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  margin-right: 0.55rem;
+  padding: 0.22rem 0.44rem;
+}
+
+a { text-underline-offset: 0.18em; }
+
+:focus-visible {
+  outline: 3px solid var(--sl-color-accent);
+  outline-offset: 4px;
+}

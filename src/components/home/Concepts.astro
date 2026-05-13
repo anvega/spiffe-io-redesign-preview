@@ -1,0 +1,32 @@
+<section class="container section concepts-section" aria-labelledby="concepts-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Core vocabulary</p>
+    <h2 id="concepts-heading">The few concepts that make the standard work</h2>
+  </div>
+  <div class="grid4 concept-grid">
+    <article class="card concept-card">
+      <p class="tag">SPIFFE ID</p>
+      <h3>A stable name for a workload</h3>
+      <p>A URI scoped to a trust domain, such as <code>spiffe://prod.example/billing/payments</code>. It identifies what the workload is, not where it happens to run.</p>
+      <a href="/docs/spiffe/concepts/#spiffe-id">Definition →</a>
+    </article>
+    <article class="card concept-card">
+      <p class="tag">SVID</p>
+      <h3>A verifiable identity document</h3>
+      <p>A short-lived credential that carries the SPIFFE ID and proves it cryptographically. It can be issued as an X.509 certificate or a JWT.</p>
+      <a href="/docs/spiffe/concepts/#spiffe-verifiable-identity-document-svid">Definition →</a>
+    </article>
+    <article class="card concept-card">
+      <p class="tag">Workload API</p>
+      <h3>A local identity interface</h3>
+      <p>Workloads fetch identity material and trust bundles from a local API. Secrets do not need to be embedded in images, environment variables, or config files.</p>
+      <a href="/docs/spiffe/concepts/#spiffe-workload-api">Definition →</a>
+    </article>
+    <article class="card concept-card">
+      <p class="tag">Trust Domain</p>
+      <h3>A boundary you can reason about</h3>
+      <p>The administrative root for issuing and verifying workload identities. Separate domains can federate by exchanging trust bundles.</p>
+      <a href="/docs/spiffe/concepts/#trust-domain">Definition →</a>
+    </article>
+  </div>
+</section>

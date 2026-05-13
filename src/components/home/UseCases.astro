@@ -1,0 +1,159 @@
+---
+const useCases = [
+  {
+    title: 'Service → Anthropic: hide the vendor key behind an identity broker',
+    pattern: 'External API broker',
+    href: '/docs/spiffe/use-cases/ai-api-broker/',
+    source: 'summarizer',
+    sourceId: 'spiffe://prod.example/summarizer',
+    credential: 'JWT-SVID',
+    boundary: 'broker policy',
+    boundaryDetail: 'allowlist, quota, audit',
+    targetAuth: 'provider key',
+    target: 'Anthropic API',
+    targetDetail: 'or any external API',
+    body: 'When a provider expects an API key, the application should not carry that key. A SPIFFE-aware broker verifies the workload SVID, applies policy, and calls the provider with protected credentials.',
+    steps: ['Service authenticates to broker with an SVID', 'Broker authorizes the SPIFFE ID and request shape', 'Broker attaches or mints the provider credential'],
+    unlock: 'External API access becomes auditable by workload identity instead of hidden inside application secrets.',
+  },
+  {
+    title: 'Service → AWS: assume a role from workload identity',
+    pattern: 'Cloud federation',
+    href: '/docs/spiffe/use-cases/aws/',
+    source: 'batch-worker',
+    sourceId: 'spiffe://prod.example/jobs/batch-worker',
+    credential: 'JWT-SVID',
+    boundary: 'OIDC / STS exchange',
+    boundaryDetail: 'subject → role policy',
+    targetAuth: 'role session',
+    target: 'AWS APIs',
+    targetDetail: 'scoped temporary creds',
+    body: 'Map SPIFFE identities to AWS roles through an OIDC-compatible federation path. Workloads receive short-lived AWS credentials without static access keys in pods, VMs, or CI jobs.',
+    steps: ['Workload gets a JWT-SVID', 'Federation validates issuer and subject', 'AWS role policy grants scoped access'],
+    unlock: 'Cloud credentials become a runtime exchange from workload identity, not a secret distributed at deploy time.',
+  },
+  {
+    title: 'Service → Postgres: pass identity through X.509',
+    pattern: 'Database identity',
+    href: '/docs/spiffe/use-cases/postgres-x509/',
+    source: 'reporting-api',
+    sourceId: 'spiffe://prod.example/reporting/api',
+    credential: 'X.509-SVID',
+    boundary: 'TLS verifier / proxy',
+    boundaryDetail: 'URI SAN → DB role',
+    targetAuth: 'client cert',
+    target: 'Postgres',
+    targetDetail: 'database role mapping',
+    body: 'Use an X.509-SVID as the client identity for a database connection or database-aware proxy. The SPIFFE URI SAN maps to a database role or authorization policy.',
+    steps: ['Workload presents X.509-SVID', 'Gateway or database verifies the trust bundle', 'SPIFFE ID maps to database permissions'],
+    unlock: 'Static DB passwords can be replaced with short-lived certificate identity and auditable workload-to-role mapping.',
+  },
+  {
+    title: 'Service → GCP or Azure: keep one identity vocabulary across clouds',
+    pattern: 'Multi-cloud federation',
+    href: '/docs/spiffe/use-cases/cloud-federation/',
+    source: 'indexer',
+    sourceId: 'spiffe://prod.example/search/indexer',
+    credential: 'SVID',
+    boundary: 'exchange layer',
+    boundaryDetail: 'SPIFFE policy → provider policy',
+    targetAuth: 'cloud token',
+    target: 'GCP / Azure',
+    targetDetail: 'provider-native API auth',
+    body: 'SPIFFE gives the workload a stable identity before any provider-specific exchange. The cloud receives native credentials while policy remains anchored to the SPIFFE ID.',
+    steps: ['SPIFFE ID is the source identity', 'Exchange layer verifies and maps policy', 'Provider receives native auth material'],
+    unlock: 'Hybrid and multi-cloud systems stop duplicating identity logic for every runtime and cloud.',
+  },
+  {
+    title: 'Service → Service: mTLS without certificate babysitting',
+    pattern: 'Direct workload authentication',
+    href: '/docs/spiffe/use-cases/service-to-service/',
+    source: 'payments-api',
+    sourceId: 'spiffe://prod.example/payments/api',
+    credential: 'X.509-SVID',
+    boundary: 'mTLS verification',
+    boundaryDetail: 'trust bundle + URI SAN',
+    targetAuth: 'peer SVID',
+    target: 'ledger-service',
+    targetDetail: 'service authorization',
+    body: 'Two workloads mutually authenticate with short-lived X.509-SVIDs. The SPIFFE ID becomes the authorization subject while the platform handles issuance and rotation.',
+    steps: ['Each workload gets an X.509-SVID', 'Peers verify SAN URI and trust bundle', 'Policy authorizes the spiffe:// identity'],
+    unlock: 'Service certificates and shared keys stop being hand-managed application assets.',
+  },
+  {
+    title: 'Service → Partner domain: federate trust without one central CA',
+    pattern: 'Trust-domain federation',
+    href: '/docs/spiffe/use-cases/federation/',
+    source: 'partner-gateway',
+    sourceId: 'spiffe://prod.example/gateway/partner',
+    credential: 'SVID + bundle',
+    boundary: 'bundle federation',
+    boundaryDetail: 'remote trust domain verification',
+    targetAuth: 'remote SVID',
+    target: 'supply-chain API',
+    targetDetail: 'independent operator',
+    body: 'Independent operators exchange trust bundles so workloads from one domain can be verified by another without merging issuance systems or surrendering local control.',
+    steps: ['Domains exchange bundles', 'Peer verifies remote SPIFFE ID', 'Authorization stays local to each operator'],
+    unlock: 'Cross-cluster, cross-cloud, and cross-company trust works without forcing everyone into one authority.',
+  },
+];
+---
+<section id="use-cases" class="container section usecases-section" aria-labelledby="usecases-heading">
+  <div class="section-heading wide">
+    <p class="eyebrow">Use SPIFFE to do X</p>
+    <h2 id="usecases-heading">Concrete identity patterns for heterogeneous systems</h2>
+    <p class="subtitle">The point is not “mTLS is nice.” The point is that one workload identity can drive multiple authentication surfaces: services, clouds, databases, vendor APIs, meshes, and partner domains.</p>
+  </div>
+
+  <div class="usecase-grid">
+    {useCases.map((item) => (
+      <article class="usecase-card">
+        <div class="usecase-graphic" aria-hidden="true">
+          <div class="diagram-header">
+            <span>{item.pattern}</span>
+            <strong>{item.credential}</strong>
+          </div>
+
+          <div class="identity-diagram">
+            <div class="diagram-node service-node">
+              <span>Workload</span>
+              <strong>{item.source}</strong>
+              <code>{item.sourceId}</code>
+            </div>
+
+            <div class="diagram-edge">
+              <span>{item.credential}</span>
+            </div>
+
+            <div class="diagram-node boundary-node">
+              <span>Boundary</span>
+              <strong>{item.boundary}</strong>
+              <small>{item.boundaryDetail}</small>
+            </div>
+
+            <div class="diagram-edge">
+              <span>{item.targetAuth}</span>
+            </div>
+
+            <div class="diagram-node target-node">
+              <span>Target</span>
+              <strong>{item.target}</strong>
+              <small>{item.targetDetail}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="usecase-body">
+          <p class="tag">{item.pattern}</p>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          <ul class="usecase-steps">
+            {item.steps.map((step) => <li>{step}</li>)}
+          </ul>
+          <p class="unlock"><strong>Unlock:</strong> {item.unlock}</p>
+          <a href={item.href}>Read the pattern →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

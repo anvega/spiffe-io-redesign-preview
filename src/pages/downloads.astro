@@ -1,0 +1,21 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+---
+<HomeLayout title="Download SPIRE | SPIFFE" description="Get SPIRE, a production implementation of the SPIFFE workload identity standard.">
+  <main id="main" class="container page-shell">
+    <section class="page-hero">
+      <p class="eyebrow">Implementation</p>
+      <h1>Get SPIRE</h1>
+      <p class="subtitle">SPIRE is a production implementation of SPIFFE. It runs the agents and servers that attest workloads and issue SVIDs.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/spiffe/spire/releases">Latest releases</a>
+        <a class="btn" href="/docs/try/">Try SPIRE</a>
+      </div>
+    </section>
+    <section class="section prose-panel">
+      <h2>From source</h2>
+      <pre><code>git clone https://github.com/spiffe/spire.git
+cd spire</code></pre>
+    </section>
+  </main>
+</HomeLayout>

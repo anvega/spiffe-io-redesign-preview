@@ -1,0 +1,31 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+---
+
+<HomeLayout
+  title="SPIFFE implementation directory"
+  description="SPIFFE-compatible implementations and integration patterns organized by issuer, broker, proxy, cloud, database, SDK, and reference deployment capability."
+>
+  <main id="main" class="container page-shell">
+    <section class="page-hero">
+      <p class="eyebrow">Implementation ecosystem</p>
+      <h1>Implementation directory</h1>
+      <p class="hero-lede">
+        SPIFFE adoption spans issuers, consumers, brokers, proxies, SDKs, cloud federation paths, database adapters, service mesh integrations, and reference deployments. This directory organizes that ecosystem by capability.
+      </p>
+    </section>
+
+    <section class="prose-panel">
+      <h2>Browse by capability</h2>
+      <p>Use these categories to catalog how each project or integration participates in the SPIFFE identity lifecycle.</p>
+      <div class="implementation-category-grid standalone">
+        <div class="implementation-category-card"><span>01</span><strong>Issuers and control planes</strong></div>
+        <div class="implementation-category-card"><span>02</span><strong>Brokers and credential exchange</strong></div>
+        <div class="implementation-category-card"><span>03</span><strong>Service mesh and proxy consumers</strong></div>
+        <div class="implementation-category-card"><span>04</span><strong>Cloud federation patterns</strong></div>
+        <div class="implementation-category-card"><span>05</span><strong>Database and data-system adapters</strong></div>
+        <div class="implementation-category-card"><span>06</span><strong>SDKs, examples, and reference apps</strong></div>
+      </div>
+    </section>
+  </main>
+</HomeLayout>

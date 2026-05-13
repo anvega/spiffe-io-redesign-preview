@@ -1,0 +1,33 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+---
+<HomeLayout
+  title="SPIFFE workload identity book"
+  description="A community-authored book about SPIFFE, SPIRE, and the workload identity problem."
+>
+  <main id="main" class="container page-shell book-page">
+    <section class="page-hero split-page-hero">
+      <div>
+        <p class="eyebrow">Community book</p>
+        <h1>Solving the workload identity problem.</h1>
+        <p class="subtitle">A practical book about the SPIFFE standard, SPIRE as one implementation path, and the move from manually distributed service credentials to an identity control plane for heterogeneous infrastructure.</p>
+        <div class="cta">
+          <a class="btn primary" href="/pdf/workload-identity-book.pdf">Read the PDF</a>
+          <a class="btn" href="/docs/spiffe/overview/">Start with SPIFFE</a>
+        </div>
+      </div>
+      <aside class="content-card identity-book-card" aria-label="Book summary">
+        <p class="tag">What it covers</p>
+        <h2>Portable service identity across clouds, clusters, VMs, and private infrastructure.</h2>
+        <p>Written by SPIFFE community members and security practitioners, this book explains the identity problem and the operational model behind SPIFFE and SPIRE.</p>
+      </aside>
+    </section>
+
+    <section class="section prose-panel">
+      <h2>About the book</h2>
+      <p>The book presents the SPIFFE standard for service identity and SPIRE, a production implementation of SPIFFE. The projects provide a uniform identity control plane across modern, heterogeneous infrastructure.</p>
+      <p>Software has moved from monoliths on a small number of hosts to fleets of services spread across Kubernetes, virtual machines, cloud providers, private data centers, and partner environments. SPIFFE gives those workloads portable cryptographic identity.</p>
+      <p>The book distills experience from security experts and SPIFFE community members to explain the identity problem and how to solve it. Authors include Daniel Feldman, Emily Fox, Evan Gilman, Ian Haken, Frederick Kautz, Umair Khan, Max Lambrecht, Brandon Lum, Agustín Martínez Fayó, Eli Nesterov, Andrés Vega, and Michael Wardrop.</p>
+    </section>
+  </main>
+</HomeLayout>

@@ -1,0 +1,99 @@
+<section id="architecture" class="container section architecture-section" aria-labelledby="architecture-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Issuance flow</p>
+    <h2 id="architecture-heading">How a workload gets an identity</h2>
+    <p class="subtitle">
+      A workload asks the local Workload API for identity material. A SPIFFE-compatible issuer attests the workload and returns a short-lived SVID and trust bundle. The workload then uses that identity directly or exchanges it for target-native credentials.
+    </p>
+  </div>
+
+  <figure class="arch-figure">
+    <svg viewBox="0 0 1120 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-title arch-desc">
+      <title id="arch-title">SPIFFE workload identity issuance flow</title>
+      <desc id="arch-desc">Inside a trust domain, a workload requests identity material from the Workload API. A SPIFFE issuer attests the workload and returns a short-lived SVID and trust bundle. The workload can then authenticate directly or exchange the identity for target-native credentials.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+        </marker>
+      </defs>
+
+      <rect x="34" y="50" width="700" height="360" rx="30" class="trust-boundary" />
+      <text x="66" y="92" class="svg-kicker">TRUST DOMAIN: prod.example</text>
+
+      <g class="svg-card">
+        <rect x="74" y="150" width="180" height="110" rx="18" />
+        <text x="164" y="188" text-anchor="middle" class="svg-title">Workload</text>
+        <text x="164" y="216" text-anchor="middle" class="svg-muted">your service</text>
+        <text x="164" y="238" text-anchor="middle" class="svg-muted">no long-lived credential</text>
+      </g>
+
+      <g class="svg-card accent-card">
+        <rect x="310" y="140" width="210" height="130" rx="18" />
+        <text x="415" y="184" text-anchor="middle" class="svg-title">Workload API</text>
+        <text x="415" y="214" text-anchor="middle" class="svg-muted">local identity socket</text>
+        <text x="415" y="237" text-anchor="middle" class="svg-muted">returns SVID + trust bundle</text>
+      </g>
+
+      <g class="svg-card">
+        <rect x="575" y="140" width="170" height="130" rx="18" />
+        <text x="660" y="184" text-anchor="middle" class="svg-title">SPIFFE issuer</text>
+        <text x="660" y="214" text-anchor="middle" class="svg-muted">SPIRE or another</text>
+        <text x="660" y="237" text-anchor="middle" class="svg-muted">compatible issuer</text>
+      </g>
+
+      <line x1="254" y1="205" x2="300" y2="205" class="svg-line" marker-end="url(#arrow)" />
+      <text x="277" y="186" text-anchor="middle" class="svg-step">requests identity</text>
+
+      <line x1="520" y1="205" x2="565" y2="205" class="svg-line" marker-end="url(#arrow)" />
+      <text x="542" y="186" text-anchor="middle" class="svg-step">attests workload</text>
+
+      <path d="M660 270 L660 318 L444 318 L444 280" class="svg-line accent" marker-end="url(#arrow)" />
+      <path d="M392 318 L164 318 L164 270" class="svg-line accent" marker-end="url(#arrow)" />
+      <rect x="286" y="294" width="250" height="50" rx="25" class="svid-chip" />
+      <text x="411" y="324" text-anchor="middle" class="svg-step chip-text">returns short-lived SVID + trust bundle</text>
+
+      <g class="target-panel">
+        <rect x="805" y="60" width="280" height="360" rx="28" />
+        <text x="838" y="102" class="svg-kicker">USE THE IDENTITY</text>
+        <text x="838" y="132" class="svg-muted left">directly, or through exchange</text>
+
+        <g class="svg-card target">
+          <rect x="842" y="162" width="210" height="46" rx="14" />
+          <text x="947" y="191" text-anchor="middle" class="svg-title small">Service mTLS</text>
+        </g>
+        <g class="svg-card target">
+          <rect x="842" y="222" width="210" height="46" rx="14" />
+          <text x="947" y="251" text-anchor="middle" class="svg-title small">AWS / GCP / Azure</text>
+        </g>
+        <g class="svg-card target">
+          <rect x="842" y="282" width="210" height="46" rx="14" />
+          <text x="947" y="311" text-anchor="middle" class="svg-title small">External API broker</text>
+        </g>
+        <g class="svg-card target">
+          <rect x="842" y="342" width="210" height="46" rx="14" />
+          <text x="947" y="371" text-anchor="middle" class="svg-title small">Database / proxy</text>
+        </g>
+      </g>
+
+      <path d="M500 319 C640 319 702 245 795 245" class="svg-line outbound" marker-end="url(#arrow)" />
+      <text x="664" y="300" text-anchor="middle" class="svg-step accent-text">authenticate directly or exchange for target-native credentials</text>
+
+      <g class="arch-note-box">
+        <rect x="74" y="438" width="1012" height="46" rx="18" />
+        <text x="100" y="467" class="svg-muted left">Invariant: the application does not carry a long-lived credential. It asks locally, gets short-lived identity material, and policy maps that identity to each target.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <ol class="arch-mobile" aria-label="Issuance flow steps">
+    <li><strong>Workload calls the local Workload API.</strong> The application does not know or store a long-lived credential.</li>
+    <li><strong>A SPIFFE-compatible issuer attests the workload.</strong> A compatible implementation verifies selectors, platform evidence, and policy.</li>
+    <li><strong>The workload receives a short-lived SVID and trust bundle.</strong> The identity material is rotated automatically.</li>
+    <li><strong>The workload authenticates elsewhere.</strong> It can use the SVID directly or exchange it for target-native credentials through a broker, cloud federation path, or database proxy.</li>
+  </ol>
+
+  <div class="inline-actions">
+    <a href="/docs/spiffe/concepts/">Read SPIFFE concepts</a>
+    <a href="/docs/spiffe/use-cases/">See integration patterns</a>
+  </div>
+</section>

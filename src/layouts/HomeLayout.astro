@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'SPIFFE: Workload identity without shared secrets',
+  description = 'SPIFFE is the open standard for workload identity. It gives software workloads short-lived cryptographic identities across clusters, clouds, databases, APIs, and trust domains.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://spiffe.io');
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.toString()} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" aria-label="Site header">
+      <a class="brand" href="/" aria-label="SPIFFE home">
+        <span class="brand-mark" aria-hidden="true">spiffe://</span>
+        <span class="brand-word">SPIFFE</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="/#standard">Standard</a>
+        <a href="/#use-cases">Use cases</a>
+        <a href="/#architecture">Architecture</a>
+        <a href="/implementations/">Implementations</a>
+        <a href="/docs/specs/">Specs</a>
+        <a href="/docs/">Docs</a>
+        <a href="/community/">Community</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p><strong>SPIFFE</strong> defines workload identity. <strong>SPIRE</strong> is one production implementation.</p>
+        <nav aria-label="Footer navigation">
+          <a href="https://github.com/spiffe">GitHub</a>
+          <a href="https://slack.spiffe.io/">Slack</a>
+          <a href="https://github.com/spiffe/spiffe/tree/main/standards">Specifications</a>
+          <a href="https://cncf.io">CNCF</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

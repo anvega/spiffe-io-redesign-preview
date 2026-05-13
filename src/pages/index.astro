@@ -1,0 +1,31 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Thesis from '../components/home/Thesis.astro';
+import Architecture from '../components/home/Architecture.astro';
+import WhatIs from '../components/home/WhatIs.astro';
+import Concepts from '../components/home/Concepts.astro';
+import UseCases from '../components/home/UseCases.astro';
+import Adopters from '../components/home/Adopters.astro';
+import Implementations from '../components/home/Implementations.astro';
+import Resources from '../components/home/Resources.astro';
+import Cncf from '../components/home/Cncf.astro';
+---
+
+<HomeLayout
+  title="SPIFFE: Workload identity without shared secrets"
+  description="SPIFFE is the open standard for issuing short-lived cryptographic identities to software workloads across clusters, clouds, APIs, databases, and trust domains."
+>
+  <main id="main">
+    <Hero />
+    <Thesis />
+    <Architecture />
+    <WhatIs />
+    <Concepts />
+    <UseCases />
+    <Adopters />
+    <Implementations />
+    <Resources />
+    <Cncf />
+  </main>
+</HomeLayout>

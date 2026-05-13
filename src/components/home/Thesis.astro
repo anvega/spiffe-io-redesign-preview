@@ -1,0 +1,23 @@
+<section class="container section thesis-section" aria-labelledby="thesis-heading">
+  <div class="section-heading compact">
+    <p class="eyebrow">Why SPIFFE exists</p>
+    <h2 id="thesis-heading">Stop making every platform invent its own service identity.</h2>
+  </div>
+  <div class="grid3 thesis-grid">
+    <article class="card thesis-card">
+      <p class="tag">The problem</p>
+      <h3>Credentials are still glued to places.</h3>
+      <p>Services authenticate with IP addresses, API keys, certificates, platform tokens, or secrets mounted by convention. Those credentials do not travel cleanly across clusters, clouds, organizations, or runtime models.</p>
+    </article>
+    <article class="card thesis-card">
+      <p class="tag">The model</p>
+      <h3>Identity is issued after attestation.</h3>
+      <p>A SPIFFE-compatible issuer verifies the workload and its environment, then delivers a short-lived SVID over the local Workload API. The application does not embed or rotate a static secret.</p>
+    </article>
+    <article class="card thesis-card">
+      <p class="tag">The result</p>
+      <h3>Trust becomes portable.</h3>
+      <p>Workloads can authenticate to services, clouds, databases, meshes, and partner trust domains with a common identity vocabulary instead of a stack of bespoke credential systems.</p>
+    </article>
+  </div>
+</section>

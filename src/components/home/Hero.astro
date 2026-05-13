@@ -1,0 +1,36 @@
+<section class="home-hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Open standard for workload identity</p>
+    <h1 id="hero-title">Workload identity without shared secrets.</h1>
+    <p class="hero-lede">
+      SPIFFE defines a portable identity layer for software workloads. Services get short-lived cryptographic identities that work across Kubernetes, VMs, bare metal, cloud APIs, databases, service meshes, and federated trust domains.
+    </p>
+    <div class="cta" aria-label="Primary calls to action">
+      <a class="btn primary" href="#use-cases">Explore use cases</a>
+      <a class="btn" href="/docs/spiffe/overview/">Understand SPIFFE</a>
+      <a class="text-link" href="https://github.com/spiffe/spiffe/tree/main/standards">Read the specification →</a>
+    </div>
+  </div>
+  <div class="hero-panel" aria-label="Examples of SPIFFE identities connecting heterogeneous systems">
+    <div class="identity-chip">spiffe://prod.example/payments/api</div>
+    <div class="trust-map">
+      <div class="system-node source">
+        <span class="node-label">Workload</span>
+        <strong>payments-api</strong>
+        <small>Kubernetes</small>
+      </div>
+      <div class="identity-rail" aria-hidden="true">
+        <span>X.509-SVID</span>
+        <span>JWT-SVID</span>
+        <span>Trust bundle</span>
+      </div>
+      <div class="target-stack">
+        <div class="system-node"><span class="node-label">Service</span><strong>ledger</strong><small>mTLS</small></div>
+        <div class="system-node"><span class="node-label">Cloud</span><strong>AWS role</strong><small>federation</small></div>
+        <div class="system-node"><span class="node-label">API</span><strong>AI broker</strong><small>token exchange</small></div>
+        <div class="system-node"><span class="node-label">Database</span><strong>Postgres</strong><small>X.509 passthrough</small></div>
+      </div>
+    </div>
+    <p class="panel-note">One workload identity. Multiple authentication surfaces. No long-lived credential copied into the application.</p>
+  </div>
+</section>

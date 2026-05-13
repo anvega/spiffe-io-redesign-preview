@@ -1,0 +1,6 @@
+---
+title: About SPIRE
+sidebar:
+  label: About
+---
+SPIRE is a production-ready implementation of the [SPIFFE](https://github.com/spiffe/spiffe) APIs that performs node and workload attestation in order to securely issue SVIDs to workloads, and verify the SVIDs of other workloads, based on a predefined set of conditions.
